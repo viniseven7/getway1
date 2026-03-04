@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gateway de Pagamento</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e3c72;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Pagamento</h2>
+
+    <input type="text" id="nome" placeholder="Nome no Cartão">
+    <input type="text" id="cartao" placeholder="Número do Cartão" maxlength="16">
+    <input type="text" id="validade" placeholder="Validade (MM/AA)" maxlength="5">
+    <input type="text" id="cvv" placeholder="CVV" maxlength="3">
+    <input type="number" id="valor" placeholder="Valor (R$)">
+    
+    <button onclick="processarPagamento()">Pagar</button>
+
+    <div id="mensagem"></div>
+</div>
+
+<script>
+function validarCartao(numero) {
+    return numero.length === 16 && !isNaN(numero);
+}
+
+function validarCVV(cvv) {
+    return cvv.length === 3 && !isNaN(cvv);
+}
+
+function processarPagamento() {
+    const nome = document.getElementById("nome").value;
+    const cartao = document.getElementById("cartao").value;
+    const validade = document.getElementById("validade").value;
+    const cvv = document.getElementById("cvv").value;
+    const valor = document.getElementById("valor").value;
+    const mensagem = document.getElementById("mensagem");
+
+    mensagem.innerHTML = "";
+
+    if (!nome || !cartao || !validade || !cvv || !valor) {
+        mensagem.innerHTML = "<p class='error'>Preencha todos os campos!</p>";
+        return;
+    }
+
+    if (!validarCartao(cartao)) {
+        mensagem.innerHTML = "<p class='error'>Número de cartão inválido!</p>";
+        return;
+    }
+
+    if (!validarCVV(cvv)) {
+        mensagem.innerHTML = "<p class='error'>CVV inválido!</p>";
+        return;
+    }
+
+    mensagem.innerHTML = "<p>Processando pagamento...</p>";
+
+    setTimeout(() => {
+        mensagem.innerHTML = "<p class='success'>Pagamento aprovado com sucesso! ✅</p>";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
